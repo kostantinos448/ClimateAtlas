@@ -1,0 +1,13 @@
+QWidget { background: #111827; color: #e2e8f0; font-family: 'Segoe UI'; font-size: 12px; }
+QFrame#sidebar, QFrame#card0, QFrame#card1, QFrame#card2, QFrame#card3 { background: #1e293b; border: 1px solid #334155; border-radius: 10px; }
+QFrame QLabel { background: transparent; }
+QLabel#titleLabel { font-size: 26px; font-weight: bold; color: #38bdf8; }
+QLabel#subtitleLabel, QLabel#hintLabel, QLabel#statusLabel { color: #94a3b8; }
+QLabel#connectionTitle { font-weight: bold; color: #38bdf8; }
+QLabel#value0, QLabel#value1, QLabel#value2, QLabel#value3 { font-size: 19px; font-weight: bold; }
+QLabel#value1 { color: #fb923c; } QLabel#value2 { color: #38bdf8; }
+QLineEdit, QPlainTextEdit { background: #0f172a; border: 1px solid #475569; border-radius: 6px; padding: 7px; selection-background-color: #0369a1; }
+QPushButton { background: #334155; border: none; border-radius: 6px; padding: 9px; font-weight: bold; }
+QPushButton:hover { background: #475569; } QPushButton:disabled { color: #64748b; }
+QPushButton#fetchButton { background: #0369a1; color: white; } QPushButton#fetchButton:hover { background: #0284c7; }
+QTabWidget::pane { border: 1px solid #334155; } QTabBar::tab { background: #1e293b; padding: 10px 18px; } QTabBar::tab:selected { color: #38bdf8; border-bottom: 2px solid #38bdf8; }

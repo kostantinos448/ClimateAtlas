@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>html,body,#map{height:100%;margin:0;background:#e2e8f0}#notice{position:absolute;z-index:999;top:10px;left:55px;background:white;padding:8px;font:14px sans-serif}</style></head><body><div id="map"></div><div id="notice">Loading map… Internet connection required.</div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="qrc:///qtwebchannel/qwebchannel.js"></script><script>
+if (typeof L !== 'undefined') {
+const map=L.map('map').setView([39.63,22.42],7);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+let marker=L.marker([39.63,22.42]).addTo(map); let bridge=null;
+document.getElementById('notice').hidden=true;
+if(typeof QWebChannel!=='undefined' && typeof qt!=='undefined') new QWebChannel(qt.webChannelTransport,c=>{bridge=c.objects.bridge;document.getElementById('notice').hidden=true;});
+map.on('click',e=>{const lat=e.latlng.lat,lon=((e.latlng.lng+180)%360+360)%360-180;marker.setLatLng([lat,lon]);document.title = 'COORDS:' + lat.toFixed(8) + ',' + lon.toFixed(8); if(bridge)bridge.selectLocation(lat,lon);});
+window.updateMarker=(lat,lon)=>{marker.setLatLng([lat,lon]);map.panTo([lat,lon]);};
+new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('map'));
+}
+</script></body></html>

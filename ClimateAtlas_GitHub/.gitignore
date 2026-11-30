@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+_internal/
+*.exe
+*.log
+.env
+.env.*
+*.zip
+*.rar
+TemperatureService_backup/

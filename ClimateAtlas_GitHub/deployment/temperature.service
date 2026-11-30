@@ -1,0 +1,17 @@
+[Unit]
+Description=Historical Temperature TCP Service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=X_USER
+WorkingDirectory=X_PATH
+ExecStart=X_PATH/.venv/bin/python -m server.server
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
